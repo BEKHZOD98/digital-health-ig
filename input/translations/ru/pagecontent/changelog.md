@@ -14,13 +14,19 @@
 
 [Рабочие процессы](workflows.html) дополнены тремя сценариями. [Регистрация и прикрепление пациента](workflow-patient-registration.html): поиск или создание пациента по PINFL через `Patient/$populate`, выбор врача через `Organization/$practitioners` и `Practitioner/$specializations`, прикрепление, связь родителя и ребёнка и открепление через `Patient/$attach`, `$relate` и `$detach`. [Поставки и запасы](workflow-supplies.html): запрос предметов снабжения через SupplyRequest, включая сгруппированные запросы, фиксация SupplyDelivery, учёт и подсчёт запасов в InventoryItem и InventoryReport. [Популяционный скрининг](workflow-screening.html): от программы в PlanDefinition через операцию оценки `$screening-evaluate` к плану пациента в виде ServiceRequest с `intent = plan`, связанным с ним опросникам и результатам и назначению дальнейшего обследования при положительной находке. Обзор также ссылается на процессы Службы крови, Листка нетрудоспособности, Заказов и скрининга в DHP Integrations IG.
 
+Системы кодов [класс риска изделия](CodeSystem-device-risk-class-cs.html), [тип продукции изделия](CodeSystem-device-product-type-cs.html) и [тип свойства изделия](CodeSystem-device-property-type-cs.html) содержат классы риска, 403 типа продукции и 48 типов свойств из реестра изделий Фармкомитета с узбекскими, русскими и английскими названиями. Параметр поиска [страна производителя](SearchParameter-uz-core-device-manufacturer-country.html) находит изделия по стране производителя по ISO 3166.
+
 #### Изменено
 
 [UZ Core AdverseEvent](StructureDefinition-uz-core-adverse-event.html) добавляет [коды осложнений переливания крови](ValueSet-blood-transfusion-complication-vs.html) как дополнительную привязку для `code`; добавлены пять примеров реакций на переливание крови.
 
+[UZ Core Device](StructureDefinition-uz-core-device.html) принимает тип продукции из реестра в `type` и типы свойств из реестра в `property.type`, со срезами свойств `manufacturerCountry` (страна по ISO 3166) и `riskClass` (класс риска из реестра); их содержат примеры КТ-сканера и медной ВМС.
+
 [UZ Core Encounter](StructureDefinition-uz-core-encounter.html) и [UZ Core Task Referral Approval](StructureDefinition-uz-core-referral-approval-task.html) допускают несколько `identifier`, чтобы профили на их основе могли разделять его на срезы по `system`.
 
-[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) допускает ссылку на UZ Core Flag в `target`. В [набор значений для действий](ValueSet-provenance-activity-types-vs.html) добавлен код `amend` с узбекским и русским названиями в [дополнении к ISO 21089](CodeSystem-record-lifecycle-event-cs.html).
+[UZ Core MedicationKnowledge](StructureDefinition-uz-core-medicationknowledge.html) принимает в `regulatory.schedule` коды [наркотического средства и психотропного вещества](CodeSystem-medication-regulatory-schedule-cs.html) из реестра лекарственных средств.
+
+[UZ Core Provenance](StructureDefinition-uz-core-provenance.html) допускает в `target` [MedicationRequest](StructureDefinition-uz-core-medicationrequest.html), [MedicationDispense](StructureDefinition-uz-core-medication-dispense.html), [MedicationAdministration](StructureDefinition-uz-core-medicationadministration.html), [DeviceRequest](StructureDefinition-uz-core-devicerequest.html) и UZ Core Flag. В [набор значений для действий](ValueSet-provenance-activity-types-vs.html) добавлен код `amend` с узбекским и русским названиями в [дополнении к ISO 21089](CodeSystem-record-lifecycle-event-cs.html).
 
 [Пример диспансерного наблюдения](EpisodeOfCare-example-dispensary-observation-episode.html) ссылается на установленный диагноз через `diagnosis.condition.reference`, с `diagnosis.use = final`; добавлен соответствующий пример Condition.
 
